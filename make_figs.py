@@ -2,7 +2,9 @@ import numpy as np, re, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Circle
+import os
 OUT = "figs/"
+os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.labelsize": 9, "legend.fontsize": 7.5,
                      "xtick.labelsize": 8, "ytick.labelsize": 8, "lines.linewidth": 1.2, "mathtext.fontset": "cm"})
 W1 = 3.4
