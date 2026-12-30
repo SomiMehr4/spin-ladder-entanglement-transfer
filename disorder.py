@@ -27,17 +27,21 @@ def ref_test(H, N, ts):
         EN.append(log_negativity(rho, 4, 4)); IC.append(entropy(rN) - entropy(rho))
     return np.array(EN), np.array(IC)
 
-N, g, d = 3, 1.0, 0.5
-deltas = [0.0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1]
-for h in (20, 50):
-    ts = np.linspace(0, 6 * h, 1500)          # window up to ~2 t*
-    for kind in ("J,h", "d"):
-        row = []
-        for dl in deltas:
-            rng = np.random.default_rng(7); vals = []
-            for rep in range(30 if dl else 1):
-                Hm = H_dis(N, h, g, d, rng, dl if kind == "J,h" else 0, dl if kind == "J,h" else 0, dl if kind == "d" else 0)
-                EN, IC = ref_test(Hm, N, ts); k = EN.argmax(); vals.append((EN[k], IC[k]))
-            v = np.array(vals); row.append((dl, v[:, 0].mean(), v[:, 0].std(), v[:, 1].mean()))
-            print(f"h={h} disorder in {kind:3s} delta={dl:<6}: <max E_N>={v[:,0].mean():.3f} +- {v[:,0].std():.3f}, <I_c>={v[:,1].mean():+.3f}", flush=True)
-        np.save(f"disorder_h{h}_{kind.replace(',','')}.npy", np.array(row))
+if __name__ == "__main__":
+    N, g, d = 3, 1.0, 0.5
+    REPS = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+    deltas = [0.0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1]
+    for h in (20, 50):
+        ts = np.linspace(0, 6 * h, 1500)          # window up to ~2 t*
+        for kind in ("J,h", "J", "h", "d"):
+            row = []
+            for dl in deltas:
+                rng = np.random.default_rng(7); vals = []
+                for rep in range(REPS if dl else 1):
+                    Hm = H_dis(N, h, g, d, rng, dl if kind in ("J,h", "J") else 0, dl if kind in ("J,h", "h") else 0, dl if kind == "d" else 0)
+                    EN, IC = ref_test(Hm, N, ts); k = EN.argmax()
+                    if dl == 0: kc = k
+                    vals.append((EN[k], IC[k], EN[kc]))
+                v = np.array(vals); se = v[:, 0].std() / np.sqrt(len(v)); row.append((dl, v[:, 0].mean(), v[:, 0].std(), v[:, 1].mean(), se, v[:, 2].mean(), v[:, 2].std()))
+                print(f"h={h} disorder in {kind:3s} delta={dl:<6}: <max E_N>={v[:,0].mean():.3f} +- {v[:,0].std():.3f} (s.e. {v[:,0].std()/np.sqrt(len(v)):.3f}), <I_c>={v[:,1].mean():+.3f}, E_N at fixed clean t*={v[:,2].mean():.3f}", flush=True)
+            np.save(f"disorder_h{h}_{kind.replace(',','')}.npy", np.array(row))

@@ -1,0 +1,4 @@
+N=4 h=50 t=16070: I_c^opt with 8 starts (seed 0) = 1.3124, 8 starts (seed 1) = 1.3124, 30 starts = 1.3124
+N=5 h=20 t=2012: I_c^opt with 8 starts (seed 0) = 0.6831, 8 starts (seed 1) = 0.6831, 30 starts = 0.6831
+N=6 h=5 t=9452: I_c^opt with 8 starts (seed 0) = 0.4698, 8 starts (seed 1) = 0.4698, 30 starts = 0.4698
+N=7 h=5 t=27638: I_c^opt with 8 starts (seed 0) = 0.3236, 8 starts (seed 1) = 0.3236, 30 starts = 0.3236

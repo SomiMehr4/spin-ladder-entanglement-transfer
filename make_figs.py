@@ -1,4 +1,9 @@
 import numpy as np, re, matplotlib
+import os
+def _p(f):
+    """Use the file in this folder if present, otherwise the stored copy in data/."""
+    return f if os.path.exists(f) else os.path.join("data", f)
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Circle
@@ -33,7 +38,7 @@ ax.text(-0.52, 0.62, r"$|\Phi\rangle$", fontsize=7.5, ha="center")
 fig.savefig(OUT + "fig1_schematic.pdf", bbox_inches="tight"); plt.close(fig)
 
 # ---------------- Fig 2: local generation vs transfer ----------------
-D = np.load("figdata_N3.npz")
+D = np.load(_p("figdata_N3.npz"))
 fig, axs = plt.subplots(2, 1, figsize=(W1, 4.5))
 ax = axs[0]
 ax.plot(D["ts_s"], D["C00_legs1"][:, 2], color=C[0], label="legs on")
@@ -69,7 +74,7 @@ for y, lab, c in [(Ap, "$A_+$", C[0]), (Bp, "$B_+$", C[2]), (Am, "$A_-$", C[0]),
     ax.plot(dd, y, color=c); ax.text(1.01, y[-1], lab, fontsize=7.5, va="center", color=c)
 ax.plot(dd, (Ap - Bp) - (Bp - Am), "--", color=C[1], label=r"$(A_+\!-\!B_+)-(B_+\!-\!A_-)$")
 ax.axvline(0.5, color="0.6", lw=0.6, ls=":"); ax.axhline(0, color="0.8", lw=0.5)
-ax.set_xlabel(r"$\Delta$"); ax.set_ylabel(r"end-rung levels $/J$"); ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.08, 1.0))
+ax.set_xlabel(r"$\Delta$"); ax.set_ylabel(r"end-rung levels $/J$"); ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.15, 1.0))
 ax.text(0.025, 0.95, "(b)", transform=ax.transAxes, va="top", fontsize=9)
 fig.tight_layout(); fig.subplots_adjust(right=0.88); fig.savefig(OUT + "fig3_resonance.pdf"); plt.close(fig)
 
@@ -81,13 +86,12 @@ ax.plot(D["sec_tau"], D["sec_EN"], "k--", lw=1.0, label="second-order resonant m
 ax.set_xlabel(r"$J^2 t/h$"); ax.set_ylabel(r"$E_N(R{:}N)$"); ax.set_xlim(0, 6); ax.set_ylim(0, 2.0)
 ax.legend(frameon=False, loc="lower right"); fig.tight_layout(); fig.savefig(OUT + "fig4_collapse.pdf"); plt.close(fig)
 
-# ---------------- Fig 6: disorder ----------------
-fig, ax = plt.subplots(figsize=(W1, 2.3))
+# ---------------- Fig 5: disorder ----------------
+fig, ax = plt.subplots(figsize=(W1, 3.1))
 for i, h in enumerate((20, 50)):
-    for kind, ls, m in (("Jh", "-", "o"), ("d", "--", "s")):
-        r = np.load(f"disorder_h{h}_{kind}.npy"); x = np.where(r[:, 0] == 0, 1e-3, r[:, 0])
-        ax.errorbar(x, r[:, 1], yerr=r[:, 2], fmt=m + ls, ms=3, color=C[i], capsize=1.5,
-                    label=f"$h={h}J$, " + ("$J,h$ disorder" if kind == "Jh" else r"$\Delta$ disorder"))
+    for kind, ls, m, lab in (("J", "-", "o", "$J$"), ("d", "--", "s", r"$\Delta$"), ("h", ":", "^", "$h$")):
+        r = np.load(_p(f"disorder_h{h}_{kind}.npy")); x = np.where(r[:, 0] == 0, 1e-3, r[:, 0])
+        ax.errorbar(x, r[:, 1], yerr=r[:, 4], fmt=m + ls, ms=3, color=C[i], capsize=1.5, label=f"$h={h}J$, " + lab + " disorder")
 ax.set_xscale("log"); ax.set_xlabel(r"disorder strength $\delta$ (first point: $\delta=0$)"); ax.set_ylabel(r"$\langle\max E_N\rangle$")
-ax.legend(frameon=False, fontsize=7, loc="lower left"); fig.tight_layout(); fig.savefig(OUT + "fig5_disorder.pdf"); plt.close(fig)
+ax.legend(frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.45, -0.25), ncol=2); fig.tight_layout(); fig.savefig(OUT + "fig5_disorder.pdf"); plt.close(fig)
 print("figures done")

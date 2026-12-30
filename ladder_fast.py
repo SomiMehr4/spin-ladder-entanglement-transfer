@@ -185,3 +185,32 @@ def best_fidelity(rho, restarts=6, seed=0):
         res = minimize(lambda x: -Fe(x), x0, method="BFGS")
         best = max(best, -res.fun)
     return F0, best, (4 * best + 1) / 5
+
+
+def coherent_info_input(C, rho_in):
+    """Coherent information of the rung1 -> rungN channel for input rho_in (4x4),
+    from the Choi state C = rho_RN (R maximally mixed)."""
+    from scipy.linalg import sqrtm
+    M = sqrtm(rho_in.T)
+    K = np.kron(M, np.eye(4))
+    rho = 4 * K @ C @ K.conj().T
+    rN = np.einsum("kakb->ab", rho.reshape(4, 4, 4, 4))
+    return entropy(rN) - entropy(rho)
+
+
+def max_coherent_info(C, restarts=20, seed=0):
+    """Maximize the coherent information over input states (one use of the channel)."""
+    from scipy.optimize import minimize
+    rng = np.random.default_rng(seed)
+    def rho_of(x):
+        B = (x[:16] + 1j * x[16:]).reshape(4, 4)
+        r = B @ B.conj().T
+        return r / np.trace(r).real
+    f = lambda x: -coherent_info_input(C, rho_of(x))
+    best = coherent_info_input(C, np.eye(4) / 4)
+    for r in range(restarts):
+        x0 = rng.normal(size=32)
+        res = minimize(f, x0, method="Nelder-Mead", options={"maxiter": 4000, "xatol": 1e-6, "fatol": 1e-8})
+        res = minimize(f, res.x, method="BFGS")
+        best = max(best, -res.fun)
+    return best

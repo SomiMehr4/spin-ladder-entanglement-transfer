@@ -14,4 +14,4 @@ for i in range(16):
     for j in range(i+1, 16):
         if abs(E[i]-E[j]) < 1e-9 and abs(Kd[i,j]) > 1e-9:
             print(f"resonant coupling {names[i]}<->{names[j]}: {Kd[i,j]:+.4f}  (energy {E[i]:.4f})")
-print("diag shifts:", {names[i]: round(Kd[i,i],4) for i in range(16)})
+print("diag shifts:", {names[i]: round(float(Kd[i, i].real), 4) for i in range(16)})

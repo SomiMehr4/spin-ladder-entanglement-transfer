@@ -1,0 +1,13 @@
+N=3 full    h= 20: t1=58  E_N=1.793  I_c=+1.225  I_c(opt input)=+1.285  F_avg=0.891  | max E_N over t<=200: 1.793
+N=3 full    h= 50: t1=145  E_N=1.795  I_c=+1.260  I_c(opt input)=+1.329  F_avg=0.892  | max E_N over t<=500: 1.795
+N=4 barrier h= 10: t1=1062  E_N=1.787  I_c=+1.182  I_c(opt input)=+1.244  F_avg=0.889  | max E_N over t<=100000: 1.839
+N=4 full    h= 50: t1=16070  E_N=1.642  I_c=+0.888  I_c(opt input)=+1.313  F_avg=0.819  | max E_N over t<=150000: 1.821
+N=5 barrier h= 10: t1=547  E_N=1.649  I_c=+0.581  I_c(opt input)=+0.662  F_avg=0.826  | max E_N over t<=100000: 1.733
+N=5 barrier h= 20: t1=2012  E_N=1.619  I_c=+0.617  I_c(opt input)=+0.692  F_avg=0.812  | max E_N over t<=100000: 1.828
+N=5 full    h= 10: t1=60980  E_N=1.688  I_c=+0.967  I_c(opt input)=+1.310  F_avg=0.838  | max E_N over t<=150000: 1.876
+N=6 full    h=  5: t1=9452  E_N=1.586  I_c=+0.417  I_c(opt input)=+0.663  F_avg=0.798  | max E_N over t<=60000: 1.598
+N=6 barrier h= 10: t1=92640  E_N=1.630  I_c=+0.491  I_c(opt input)=+0.555  F_avg=0.818  | max E_N over t<=150000: 1.577
+N=6 barrier h= 20: t1=148803  E_N=1.516  I_c=+0.290  I_c(opt input)=+0.475  F_avg=0.771  | max E_N over t<=150000: 1.506
+N=7 full    h=  5: t1=27638  E_N=1.550  I_c=+0.279  I_c(opt input)=+0.394  F_avg=0.784  | max E_N over t<=150000: 1.660
+N=7 barrier h= 10: no E_N>1.5 for t<=100000; max E_N=1.244, max I_c=-0.271 at t=89233; there I_c(opt input)=+0.163, F_avg=0.672
+N=7 barrier h= 20: no E_N>1.5 for t<=100000; max E_N=1.395, max I_c=+0.065 at t=33912; there I_c(opt input)=+0.304, F_avg=0.724

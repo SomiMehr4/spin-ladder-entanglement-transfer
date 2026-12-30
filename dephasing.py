@@ -1,7 +1,7 @@
 """Effect of local pure dephasing on genuine transfer (N=3, g=1, Delta=1/2).
-Lindblad: d rho/dt = -i[H,rho] + gamma * sum_i (sz_i rho sz_i - rho), so T2 = 1/(2 gamma).
-The Choi state is built from the 16 operators |k><l| (x) |0..0><0..0|, propagated with the
-exact Lindblad propagator over a fixed time step. Usage: python3 dephasing.py 20  (h = 20 J)"""
+Lindblad: d rho/dt = -i[H,rho] + gamma * sum_i (sz_i rho sz_i - rho)  (T2 = 1/(2 gamma)).
+Choi state from the 16 operators |k><l| (x) |0..0><0..0|. Evolution in the eigenbasis of H
+with the exact Liouvillian would be large; instead integrate in the H eigenbasis with RK45."""
 import numpy as np, sys
 from scipy.integrate import solve_ivp
 from ladder import hamiltonian, log_negativity, entropy
@@ -41,7 +41,7 @@ def run(gamma, tmax, npts=600):
         EN.append(log_negativity(rho, 4, 4)); IC.append(entropy(rN) - entropy(rho))
     return ts, np.array(EN), np.array(IC)
 tstar = 2.9 * h
-for gt in (0.0, 0.01, 0.03, 0.1, 0.3):
+for gt in (0.0, 0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.075, 0.1):
     gamma = gt / tstar
     ts, EN, IC = run(gamma, 1.3 * tstar)
     m = ts > 0.7 * tstar; k = np.argmax(np.where(m, EN, -9))

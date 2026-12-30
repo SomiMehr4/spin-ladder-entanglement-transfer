@@ -1,0 +1,3 @@
+N=6 full h=5: refined max E_N=1.614, refined max I_c(mixed input)=+0.478 at t=38793; I_c optimized over inputs at that time=+0.614; best F_avg at t=39107: 0.811
+N=7 full h=5: refined max E_N=1.660, refined max I_c(mixed input)=+0.515 at t=33953; I_c optimized over inputs at that time=+0.547; best F_avg at t=33953: 0.831
+N=7 barrier h=10: refined max E_N=1.244, refined max I_c(mixed input)=-0.272 at t=89232; I_c optimized over inputs at that time=+0.159; best F_avg at t=89232: 0.672
